@@ -1,0 +1,76 @@
+# cSpell: ignore mtdt weakref testpaths addopts filterwarnings
+
+[project]
+name = "mtdt"
+version = "1.1.0"
+description = "Type-safe mapping-like for arbitrary metadata annotations."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [
+    { name = "Moein", email = "mmfatemi2005@gmail.com" }
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/mmoein2005/mtdt"
+Repository = "https://github.com/mmoein2005/mtdt"
+Issues = "https://github.com/mmoein2005/mtdt/issues"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "hypothesis>=6.164.0",
+    "pre-commit>=4.0.1",
+    "pyrefly>=1.1.1",
+    "pytest>=9.1.1",
+    "pytest-cov>=7.1.0",
+    "ruff>=0.16.0",
+]
+
+[tool.ruff]
+line-length = 90
+target-version = "py311"
+exclude = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mtdt"]
+
+[tool.pyrefly]
+type-checking = "strict"
+
+[tool.pyrefly.errors]
+bad-override = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+filterwarnings = ["error"]
+markers = [
+    "weakref: exercises weak-reference GC lifecycle (skipped on PyPy)",
+    "typing: static type-check tests that shell out to pyrefly",
+    "slow: property-based / long-running tests",
+]
+
+[tool.coverage.run]
+branch = true
+source = ["mtdt"]
+
+[tool.coverage.report]
+show_missing = true
